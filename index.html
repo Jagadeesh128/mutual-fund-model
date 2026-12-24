@@ -2,12 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deployment Planner</title>
 <style>
 :root{--ink:#172033;--muted:#64748b;--line:#e2e8f0;--bg:#f4f6fa;--card:#fff;--accent:#263b62;--good:#087443;--bad:#b42318;--soft:#eef2f8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.wrap{max-width:1150px;margin:auto;padding:22px}.hero{background:linear-gradient(120deg,#172033,#304a75);color:#fff;padding:24px;border-radius:16px}.hero h1{margin:0 0 5px;font-size:25px}.hero p{margin:0;color:#d8e1ef}.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;margin:13px 0}.panel h2{font-size:17px;margin:0 0 12px}.grid,.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:11px}.field label{display:block;font-size:12px;color:#526176;margin-bottom:5px}.field input,.field select{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}.metric{padding:13px;background:#f1f5f9;border-radius:10px}.metric small{color:var(--muted);display:block}.metric strong{font-size:20px;display:block;margin-top:4px;font-variant-numeric:tabular-nums}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.tab,.btn{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:#fff;color:var(--ink);font-weight:650;cursor:pointer}.tab.active,.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}.btn:disabled{opacity:.5}.hidden{display:none!important}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px;margin-top:8px}th,td{padding:9px;border-bottom:1px solid #edf0f4;text-align:left}th{background:#f8fafc;color:#526176;font-size:12px}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.muted{font-size:12px;color:var(--muted)}.notice{padding:11px 13px;border-radius:9px;background:#fff8e6;border:1px solid #f1d899;color:#765514;font-size:12px;margin:10px 0}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#edf2f7;font-size:11px}.good{color:var(--good)}.bad{color:var(--bad)}.alloc-row{display:grid;grid-template-columns:minmax(220px,1fr) 110px 130px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #edf0f4}.alloc-row input{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:7px}.foot{font-size:11px;color:var(--muted);padding:15px 2px}@media(max-width:650px){.wrap{padding:11px}.hero{padding:18px}.alloc-row{grid-template-columns:1fr 90px}.alloc-row .amount{grid-column:1/-1}}
-</style><style>.tablewrap input,.tablewrap textarea{width:100%;min-width:80px;padding:7px;border:1px solid #cbd5e1;border-radius:6px;font:inherit}.tablewrap textarea{min-width:180px;resize:vertical}.reorder-controls{display:flex;gap:4px}.reorder-controls .btn{padding:5px 8px}.drag-handle{cursor:grab;touch-action:none}.drag-handle:active{cursor:grabbing}.fund-row.dragging{opacity:.5}.fund-row.drag-over{outline:2px dashed var(--accent);outline-offset:-2px}</style></head><body><div class="wrap">
+</style><style>.tablewrap input,.tablewrap textarea{width:100%;min-width:80px;padding:7px;border:1px solid #cbd5e1;border-radius:6px;font:inherit}.tablewrap textarea{min-width:180px;resize:vertical}.reorder-controls{display:flex;gap:4px}.reorder-controls .btn{padding:5px 8px}.drag-handle{cursor:grab;touch-action:none}.drag-handle:active{cursor:grabbing}.fund-row.dragging{opacity:.5}.fund-row.drag-over{outline:2px dashed var(--accent);outline-offset:-2px}.tranche-detail-section{margin-top:16px;padding:14px;background:#f8fafc;border:1px solid var(--line);border-radius:10px}.tranche-detail-section h3{margin:0 0 10px;font-size:15px}.tranche-detail-section select{padding:8px;border:1px solid #cbd5e1;border-radius:7px;font:inherit}.tranche-detail-section table{min-width:450px;margin-top:10px}</style></head><body><div class="wrap">
 <header class="hero"><h1>Mutual Fund Deployment Planner</h1><p>Monthly SIP plan · Crash reserve deployment · Automatic WhatsApp threshold alerts</p><div id="connection" style="font-size:12px;margin-top:10px">Connecting to alert service…</div></header>
 <nav class="tabs"><button class="tab active" data-tab="monthly">Monthly deployment</button><button class="tab" data-tab="crash">Crash deployment</button><button class="tab" data-tab="history">Trigger history</button><button class="tab" data-tab="settings">Alert settings</button><button class="tab" data-tab="admin">Admin</button></nav>
 <section id="monthly" class="pane"><div class="panel"><h2>Monthly SIP allocation</h2><div class="grid"><div class="field"><label>Monthly investment amount</label><input id="monthlyAmount" type="number" min="0" max="1000000000" step="500"></div><div class="field"><label>Plan month</label><input id="month" type="month"></div></div><div id="monthlyAlloc"></div><div class="metrics" id="monthlySummary"></div><div class="actions"><button class="btn primary" id="copyMonthly">Copy monthly plan</button><button class="btn" id="saveMonthly">Save plan to database</button></div><p class="muted">Set fund percentages and notes in Admin. This is an allocation planner only; it does not record transactions or track fund values.</p></div></section>
 <section id="crash" class="pane hidden"><div class="panel"><h2>Crash deployment inputs</h2><div class="grid"><div class="field"><label>Available crash reserve</label><input id="reserve" type="number" min="0" max="1000000000" step="1000"></div><div class="field"><label>Cycle label</label><input id="cycle" type="text" placeholder="Cycle label"></div></div><div class="actions"><button class="btn" id="refresh">Refresh current value and all-time high</button></div><p id="marketInfo" class="muted" role="status">Checking market data feed…</p><div class="metrics" id="crashMetrics"></div><p id="drawdownFormula" class="muted">Drawdown uses the current online index value and its all-time high as the reference peak.</p><p class="muted">The fetched all-time high is the reference peak. Popup reminders appear while this dashboard is open when current price rises above the previous peak.</p></div>
-<div class="panel"><h2>Crash tranche schedule</h2><div class="tablewrap" id="tranches"></div><p id="deploymentStatus" class="muted" role="status">Deployment status is saved per cycle.</p><div class="notice">Tranches are percentages of the original reserve: −10% (10%), −15% (15%), −20% (20%), −25% (20%), −30% (20%), −35% (15%). Each threshold alerts once per cycle. The alert does not execute an investment.</div></div>
+<div class="panel"><h2>Crash tranche schedule</h2><div class="tablewrap" id="tranches"></div><section id="trancheDetail" class="tranche-detail-section" aria-label="Selected tranche details"></section><p id="deploymentStatus" class="muted" role="status">Deployment status is saved per cycle.</p><div class="notice">Tranches are percentages of the original reserve: −10% (10%), −15% (15%), −20% (20%), −25% (20%), −30% (20%), −35% (15%). Each threshold alerts once per cycle. The alert does not execute an investment.</div></div>
 <div class="panel"><h2>Fund-wise crash allocation</h2><div id="crashAlloc"></div><div class="metrics" id="crashAllocSummary"></div><div class="actions"><button class="btn primary" id="copyCrash">Copy eligible deployment</button><button class="btn" id="saveCrash">Save crash plan to database</button></div><p class="muted">Set fund percentages and notes in Admin.</p></div>
 </section>
 <section id="history" class="pane hidden"><div class="panel"><h2>Trigger history</h2><div class="actions"><button class="btn" id="reloadHistory">Refresh history</button></div><div id="historyTable" class="tablewrap"></div><p class="muted">History distinguishes trigger detection, WhatsApp delivery result, and your later investment decision. No duplicate alert is sent for a threshold already detected in the same cycle.</p></div></section>
@@ -42,6 +42,7 @@
   let saveTimer;
   let dragTargetRow = null;
   let cycleId = 1;
+  let selectedTrancheDetail = -10;
   let deployedTranches = new Set();
   let deploymentSaving = false;
   let marketDataConfigured = false;
@@ -143,12 +144,33 @@
       [`ATH / Reference peak (${marketDataLabel})`, onlineAllTimeHigh ? onlineAllTimeHigh.toLocaleString('en-IN', { maximumFractionDigits: 2 }) : '—'],
       [`Current ${marketDataLabel}`, current ? current.toLocaleString('en-IN', { maximumFractionDigits: 2 }) : '—']
     ].map(item => `<div class="metric"><small>${item[0]}</small><strong>${item[1]}</strong></div>`).join('');
+    const allocations = readAlloc('crashAlloc');
     $('tranches').innerHTML = `<table><thead><tr><th>Trigger</th><th class="num">Reserve share</th><th class="num">Tranche amount</th><th>Status</th><th>Deployment</th></tr></thead><tbody>${tranches.map(tranche => {
       const reached = drawdown !== null && drawdown <= tranche.draw;
       const deployed = deployedTranches.has(tranche.draw);
-      return `<tr><td>${tranche.draw}%</td><td class="num">${tranche.pct}%</td><td class="num">${money(reserve * tranche.pct / 100)}</td><td>${reached ? '<span class="pill good">Threshold reached</span>' : '<span class="pill">Waiting</span>'}</td><td><label><input type="checkbox" data-deployed-threshold="${tranche.draw}" aria-label="Mark ${tranche.draw}% tranche as deployed" ${deployed ? 'checked' : ''} ${basisMatches && (reached || deployed) ? '' : 'disabled'} ${deploymentSaving ? 'disabled' : ''}> Deployed</label></td></tr>`;
+      const trancheAmount = reserve * tranche.pct / 100;
+      return `<tr><td>${tranche.draw}%</td><td class="num">${tranche.pct}%</td><td class="num">${money(trancheAmount)}</td><td>${reached ? '<span class="pill good">Threshold reached</span>' : '<span class="pill">Waiting</span>'}</td><td><label><input type="checkbox" data-deployed-threshold="${tranche.draw}" aria-label="Mark ${tranche.draw}% tranche as deployed" ${deployed ? 'checked' : ''} ${basisMatches && (reached || deployed) ? '' : 'disabled'} ${deploymentSaving ? 'disabled' : ''}> Deployed</label></td></tr>`;
     }).join('')}</tbody></table>`;
-    const allocations = readAlloc('crashAlloc');
+    const selectedTranche = tranches.find(tranche => tranche.draw === selectedTrancheDetail) || tranches[0];
+    selectedTrancheDetail = selectedTranche.draw;
+    const selectedAmount = reserve * selectedTranche.pct / 100;
+    const selectedFundRows = allocations.filter(fund => fund.pct > 0).map(fund =>
+      `<tr><td>${esc(fund.name)}</td><td class="num">${fund.pct}%</td><td class="num">${money(selectedAmount * fund.pct / 100)}</td></tr>`
+    ).join('');
+    const selectedReached = drawdown !== null && drawdown <= selectedTranche.draw;
+    $('trancheDetail').innerHTML = `
+      <h3>Tranche details</h3>
+      <div class="field"><label for="trancheDetailSelect">Select trigger</label><select id="trancheDetailSelect">${tranches.map(tranche =>
+        `<option value="${tranche.draw}" ${tranche.draw === selectedTranche.draw ? 'selected' : ''}>${tranche.draw}% trigger</option>`
+      ).join('')}</select></div>
+      <div class="metrics" style="margin-top:10px">
+        <div class="metric"><small>Reserve share</small><strong>${selectedTranche.pct}%</strong></div>
+        <div class="metric"><small>Tranche amount</small><strong>${money(selectedAmount)}</strong></div>
+        <div class="metric"><small>Trigger status</small><strong>${selectedReached ? 'Reached' : 'Waiting'}</strong></div>
+        <div class="metric"><small>Deployment</small><strong>${deployedTranches.has(selectedTranche.draw) ? 'Marked deployed' : 'Not marked deployed'}</strong></div>
+      </div>
+      <h4>Fund-wise split of this tranche</h4>
+      ${selectedFundRows ? `<div class="tablewrap"><table><thead><tr><th>Fund</th><th class="num">Crash allocation</th><th class="num">Tranche amount</th></tr></thead><tbody>${selectedFundRows}</tbody></table></div>` : '<p class="muted">Add fund allocations in Admin to see the fund-wise breakdown.</p>'}`;
     const total = allocations.reduce((sum, fund) => sum + fund.pct, 0);
     const triggered = tranches.filter(tranche => drawdown !== null && drawdown <= tranche.draw);
     $('crashAllocSummary').innerHTML = `
@@ -180,6 +202,11 @@
   $('apiKey').value = localStorage.getItem('crashApiKey') || '';
   renderMonthly();
   renderCrash();
+  $('trancheDetail').onchange = event => {
+    if (!event.target.matches('#trancheDetailSelect')) return;
+    selectedTrancheDetail = Number(event.target.value);
+    renderCrash();
+  };
 
   document.addEventListener('input', event => {
     if (event.target.matches('[data-fund-field]')) {
